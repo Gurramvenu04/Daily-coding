@@ -1,0 +1,25 @@
+** start of main.py **
+
+def to_binary(decimal):
+    if decimal == 0:
+        return "0"
+
+    remainders = []
+    n = decimal
+
+    while n > 0:
+        remainder = n % 2
+        remainders.append(str(remainder))  # collect remainders
+        n = n // 2  # integer division
+
+    # Reverse remainders to form the binary number
+    return "".join(remainders[::-1])
+
+    # ✅ Test cases
+print(to_binary(5))
+print(to_binary(12))
+print(to_binary(50))
+print(to_binary(99))
+
+** end of main.py **
+

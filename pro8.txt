@@ -1,0 +1,56 @@
+** start of main.py **
+
+'''Given a password string, return "weak", "medium", or "strong" based on the strength of the password.
+
+A password is evaluated according to the following rules:
+
+It is at least 8 characters long.
+It contains both uppercase and lowercase letters.
+It contains at least one number.
+It contains at least one special character from this set: !, @, #, $, %, ^, &, or *.
+Return "weak" if the password meets fewer than two of the rules. Return "medium" if the password meets 2 or 3 of the rules. Return "strong" if the password meets all 4 rules.
+'''
+import re
+
+def check_strength(password):
+    rules = 0
+
+    # Rule 1: At least 8 characters long
+    if len(password) >= 8:
+        rules += 1
+
+    # Rule 2: Contains both uppercase and lowercase letters
+    if re.search(r'[A-Z]', password) and re.search(r'[a-z]', password):
+        rules += 1
+
+    # Rule 3: Contains at least one number
+    if re.search(r'\d', password):
+        rules += 1
+
+    # Rule 4: Contains at least one special character
+    if re.search(r'[!@#$%^&*]', password):
+        rules += 1
+
+    # Evaluate strength
+    if rules < 2:
+        return "weak"
+    elif rules < 4:
+        return "medium"
+    else:
+        return "strong"
+
+# ✅ Test cases
+print(check_strength("123456"))
+print(check_strength("pass!!!"))
+print(check_strength("Qwerty"))
+print(check_strength("PASSWORD"))
+print(check_strength("PASSWORD!"))
+print(check_strength("PassWord%^!"))
+print(check_strength("qwerty12345"))
+print(check_strength("PASSWORD!"))
+print(check_strength("PASSWORD!"))
+print(check_strength("S3cur3P@ssw0rd"))
+print(check_strength("C0d3&Fun!"))
+
+** end of main.py **
+

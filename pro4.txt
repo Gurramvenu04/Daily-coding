@@ -1,0 +1,45 @@
+** start of main.py **
+
+'''Given a string, determine if it is a valid IPv4 Address. A valid IPv4 address consists of four integer numbers separated by dots (.). Each number must satisfy the following conditions:
+It is between 0 and 255 inclusive.
+It does not have leading zeros (e.g. 0 is allowed, 01 is not).
+Only numeric characters are allowed.'''
+def is_valid_ipv4(ipv4):
+
+    parts = ipv4.split(".")
+
+    # Must have exactly 4 parts
+    if len(parts) != 4:
+        return False
+
+    for part in parts:
+        # Check if all characters are digits
+        if not part.isdigit():
+            return False
+
+        # Convert to integer
+        num = int(part)
+
+        # Must be between 0 and 255
+        if num < 0 or num > 255:
+            return False
+
+        # No leading zeros allowed (except "0" itself)
+        if str(num) != part:
+            return False
+
+    return True
+
+
+# ✅ Tests
+print(is_valid_ipv4("192.168.1.1")) #True
+print(is_valid_ipv4("0.0.0.0")) #True
+print(is_valid_ipv4("255.01.50.111")) #False
+print(is_valid_ipv4("255.00.50.111")) #False
+print(is_valid_ipv4("256.101.50.115")) #False
+print(is_valid_ipv4("192.168.101.")) #False
+print(is_valid_ipv4("192168145213")) #False
+print(is_valid_ipv4("30.a0.1.1"))  #False
+
+** end of main.py **
+

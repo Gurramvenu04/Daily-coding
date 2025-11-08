@@ -1,0 +1,35 @@
+** start of main.py **
+
+'''
+Given a string representing a DNA sequence, return its complementary strand using the following rules:
+
+DNA consists of the letters "A", "C", "G", and "T".
+The letters "A" and "T" complement each other.
+The letters "C" and "G" complement each other.
+For example, given "ACGT", return "TGCA".
+'''
+def complementary_dna(strand):
+    result = ""
+    for base in strand:
+        if base == "A":
+            result += "T"
+        elif base == "T":
+            result += "A"
+        elif base == "C":
+            result += "G"
+        elif base == "G":
+            result += "C"
+    return result
+print(complementary_dna("ACGT"))  # Output: TGCA
+print(complementary_dna("ATGCGTACGTTAGC"))
+# Output: TACGCATGCAATCG ✅
+
+print(complementary_dna("GGCTTACGATCGAAG"))
+# Output: CCGAATGCTAGCTTC ✅
+
+print(complementary_dna("GATCTAGCTAGGCTAGCTAG"))
+# Output: CTAGATCGATCCGATCGATC ✅
+
+
+** end of main.py **
+

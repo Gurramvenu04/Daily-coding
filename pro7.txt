@@ -1,0 +1,25 @@
+** start of main.py **
+
+def to_decimal(binary):
+    decimal_value = 0
+    power = 0
+
+    # Process digits from right to left
+    for digit in binary[::-1]:
+        if digit not in "01":
+            raise ValueError("Invalid binary digit found: " + digit)
+
+        decimal_value += int(digit) * (2 ** power)
+        power += 1
+
+    return decimal_value
+
+
+# ✅ Test cases
+print(to_decimal("101")) #Excepted:5
+print(to_decimal("1010")) #Excepted:10
+print(to_decimal("10010")) #Excepted:18
+print(to_decimal("1010101")) #Excepted:85
+
+** end of main.py **
+

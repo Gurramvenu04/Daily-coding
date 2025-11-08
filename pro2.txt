@@ -1,0 +1,33 @@
+** start of main.py **
+
+'''Given a word or sentence and a string of lowercase letters, determine if the word or sentence uses all the letters from the given set at least once and no other letters.
+Ignore non-alphabetical characters in the word or sentence.
+Ignore letter casing in the word or sentence.'''
+def is_pangram(sentence, letters):
+    # Keep only alphabetic chars, lowercase them
+    filtered = "".join(ch.lower() for ch in sentence if ch.isalpha())
+
+    # Unique letters in sentence
+    sentence_set = set(filtered)
+
+    # Required letters
+    letters_set = set(letters)
+
+    # Print True/False
+    return sentence_set == letters_set
+    print(sentence_set == letters_set)
+
+
+# ✅ Tests
+is_pangram("hello", "helo")    # True
+is_pangram("hello", "hel")     # False
+is_pangram("hello", "helow")  # False
+is_pangram("hello world", "helowrd")   # True
+is_pangram("Hello World!", "helowrd")    # True
+is_pangram("Hello World!", "heliowrd") # False
+is_pangram("freeCodeCamp", "frcdmp") # False
+is_pangram("The quick brown fox jumps over the lazy dog.", "abcdefghijklmnopqrstuvwxyz") #True
+
+
+** end of main.py **
+
